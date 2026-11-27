@@ -1,6 +1,6 @@
-# 参考图复刻 reference-remake
+# 小红书参考图复刻 xhs-image-remake
 
-**提供一张或一组参考图与你的真实产品素材，自动逐元素决定「调用生图模型」还是「本地代码绘制」，按同款复刻或换元素模式批量产出可二次修改的新图。**
+**专为小红书（RedNote）图文笔记打造的参考图复刻 Agent Skill：给一张或一组参考图与你的真实产品素材，自动逐元素决定「调用生图模型」还是「本地代码绘制」，按同款复刻或换元素模式批量产出可二次修改的新图。**
 
 [English](./README.en.md) ｜ [SKILL.md](./SKILL.md) ｜ [模式与组图编排](./references/modes-and-series.md) ｜ [逐元素路由](./references/element-routing.md) ｜ [适配层协议](./references/adapter-contract.md)
 
@@ -14,7 +14,7 @@
 - **换场景就漂移**：一组多镜图想把室内桌面换成户外露营，逐张生图容易每张木桌、光线、道具各长各的；
 - **流程与模型强绑定**：规则散落在临时对话里，换一个生图模型就要重写整套提示词和脚本，且踩过的坑下次还会再踩。
 
-`reference-remake` 把这件事固化成一套**轻量、自包含、可自我改进的 Agent Skill**：
+`xhs-image-remake` 把这件事固化成一套**轻量、自包含、可自我改进的 Agent Skill**：
 
 1. **逐元素「生图 vs 本地画」混合路由**：不是整张图二选一，而是拆到元素级判定——真实摄影场景、手部动作与产品光影交由生图模型输出**干净无字底图**；标题、贴字、信息卡与简单图标一律由本地 **HTML/CSS + SVG** 绘制并合成，字体 100% 准确、改字零费用不重绘。
 2. **双模式明确分流**：
@@ -54,12 +54,12 @@
 适用于支持 `SKILL.md` 约定的编码代理（Claude Code、Codex、Antigravity、ZCode 等）：
 
 ```bash
-git clone https://github.com/kerwin-li-8888/reference-remake.git
+git clone https://github.com/kerwin-li-8888/xhs-image-remake.git
 
 # 按你的代理将整目录放入对应 skills 目录，例如：
-cp -r reference-remake ~/.claude/skills/          # Claude Code
-cp -r reference-remake ~/.codex/skills/           # Codex
-cp -r reference-remake .agents/skills/            # 项目级 .agents/skills
+cp -r xhs-image-remake ~/.claude/skills/          # Claude Code
+cp -r xhs-image-remake ~/.codex/skills/           # Codex
+cp -r xhs-image-remake .agents/skills/            # 项目级 .agents/skills
 ```
 
 ---
@@ -69,13 +69,13 @@ cp -r reference-remake .agents/skills/            # 项目级 .agents/skills
 ### 1. 在对话中直接调用 Skill
 
 - **纯排版 / 图文混排参考（零费用直出）**：
-  > 使用 `$reference-remake`，照着这张四宫格参考图，按我的产品资料全本地重做一张 Q&A 卡片。
+  > 使用 `$xhs-image-remake`，照着这张四宫格参考图，按我的产品资料全本地重做一张 Q&A 卡片。
 - **模式 A（同款复刻组图）**：
-  > 使用 `$reference-remake`，按这组实拍参考图和我的产品原片做同款复刻，英文贴字换成中文。
+  > 使用 `$xhs-image-remake`，按这组实拍参考图和我的产品原片做同款复刻，英文贴字换成中文。
 - **模式 B（换元素组图）**：
-  > 使用 `$reference-remake`，保留这组参考图的机位和手部动作，换成我的产品，场景换成清晨户外露营木桌与保温杯。
+  > 使用 `$xhs-image-remake`，保留这组参考图的机位和手部动作，换成我的产品，场景换成清晨户外露营木桌与保温杯。
 - **单张扩多角度摆拍**：
-  > 使用 `$reference-remake`，按这张参考图和我的产品素材扩成 3 张不同机位的多角度摆拍组图。
+  > 使用 `$xhs-image-remake`，按这张参考图和我的产品素材扩成 3 张不同机位的多角度摆拍组图。
 
 ### 2. 零费用命令行自检（无需 API Key）
 
@@ -83,7 +83,7 @@ cp -r reference-remake .agents/skills/            # 项目级 .agents/skills
 # 查看已注册适配器能力
 python scripts/gen_image.py capabilities --adapter mock
 
-# 初始化运行目录（默认落盘 ./runs/<task>/run-...，可用 REFERENCE_REMAKE_OUT_ROOT 覆盖）
+# 初始化运行目录（默认落盘 ./runs/<task>/run-...，可用 XHS_IMAGE_REMAKE_OUT_ROOT 覆盖）
 python scripts/run_store.py init --task demo --mode A
 
 # 本地 HTML/CSS/SVG 渲染为 PNG（支持 --base-image 自动对齐底图尺寸）
@@ -106,7 +106,7 @@ cp .env.example .env
 ## 目录结构
 
 ```text
-reference-remake/
+xhs-image-remake/
 ├── SKILL.md                      # Skill 主入口（端到端流程、唯一报价停点、看图交付红线）
 ├── references/
 │   ├── modes-and-series.md       # 模式 A/B 判定与联动规则、组图双路径编排

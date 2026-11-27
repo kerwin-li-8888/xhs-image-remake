@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""gen_image.py — reference-remake 统一生图调度 CLI。
+"""gen_image.py — xhs-image-remake 统一生图调度 CLI。
 
 子命令：
   python gen_image.py capabilities --adapter <name>
@@ -691,7 +691,7 @@ def _execute_orchestration_batches(
 
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="reference-remake 统一生图调度 CLI")
+    p = argparse.ArgumentParser(description="xhs-image-remake 统一生图调度 CLI")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     p_cap = sub.add_parser("capabilities", help="查看适配器能力声明")

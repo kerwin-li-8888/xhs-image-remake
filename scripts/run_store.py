@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""run_store.py — reference-remake 轻量运行目录初始化与 run.json / summary.md 读写工具。"""
+"""run_store.py — xhs-image-remake 轻量运行目录初始化与 run.json / summary.md 读写工具。"""
 from __future__ import annotations
 
 import argparse
@@ -22,8 +22,8 @@ SUBDIRS = ("gen", "local", "outputs")
 
 
 def resolve_default_archive_root() -> Path:
-    """默认留档根：优先环境变量 REFERENCE_REMAKE_OUT_ROOT，其次当前工作目录下的 ./runs。"""
-    env_root = os.environ.get("REFERENCE_REMAKE_OUT_ROOT", "").strip()
+    """默认留档根：优先环境变量 XHS_IMAGE_REMAKE_OUT_ROOT，其次当前工作目录下的 ./runs。"""
+    env_root = os.environ.get("XHS_IMAGE_REMAKE_OUT_ROOT", "").strip()
     if env_root:
         return Path(env_root).expanduser().resolve()
     return (Path.cwd() / "runs").resolve()
@@ -194,12 +194,12 @@ def _load_json_arg(raw: str) -> Dict[str, Any]:
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="reference-remake 运行目录与状态读写工具")
+    parser = argparse.ArgumentParser(description="xhs-image-remake 运行目录与状态读写工具")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_init = sub.add_parser("init", help="初始化运行目录与 run.json / summary.md")
     p_init.add_argument("--task", required=True, help="任务名称")
-    p_init.add_argument("--out-root", default=None, help="覆盖默认留档根目录（默认 ./runs 或 REFERENCE_REMAKE_OUT_ROOT）")
+    p_init.add_argument("--out-root", default=None, help="覆盖默认留档根目录（默认 ./runs 或 XHS_IMAGE_REMAKE_OUT_ROOT）")
     p_init.add_argument("--run-id", default=None, help="自定义运行目录名")
     p_init.add_argument("--mode", choices=["A", "B"], default=None, help="模式 A 或 B")
     p_init.add_argument("--input-json", default=None, help="初始规划 JSON 文件路径或 JSON 字符串")

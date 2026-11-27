@@ -147,7 +147,7 @@ def render_html_to_png(
         if out.exists():
             raise FileExistsError(f"拒绝覆盖已有输出文件: {out}")
 
-        with tempfile.TemporaryDirectory(prefix="refremake-ff-") as tmp_profile:
+        with tempfile.TemporaryDirectory(prefix="xhs-remake-ff-") as tmp_profile:
             args = [
                 str(ff),
                 "--headless",

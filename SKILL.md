@@ -1,11 +1,11 @@
 ---
-name: reference-remake
-description: "参考图复刻（支持同款复刻与换元素两种模式、逐元素判定生图模型或本地画、多图组图复刻与单图扩多角度摆拍）。触发词：参考图复刻 / 照着参考图做 / 同款复刻 / 换产品 / 英文贴字换中文 / 换场景换道具 / 扩成多角度组图。全自动规划与执行，仅在产生生图费用前设置唯一整批报价停点；纯本地零费用路径直接执行。"
+name: xhs-image-remake
+description: "小红书参考图复刻（支持同款复刻与换元素两种模式、逐元素判定生图模型或本地画、多图组图复刻与单图扩多角度摆拍）。触发词：参考图复刻 / 小红书复刻 / 照着参考图做 / 同款复刻 / 换产品 / 英文贴字换中文 / 换场景换道具 / 扩成多角度组图。全自动规划与执行，仅在产生生图费用前设置唯一整批报价停点；纯本地零费用路径直接执行。"
 metadata:
   version: 0.1.0
 ---
 
-# 参考图复刻（`reference-remake`）
+# 小红书参考图复刻（`xhs-image-remake`）
 
 按参考图（单张或一组）与用户真实产品素材，自动完成拆解、模式判定、逐元素「生图 vs 本地画」路由、组图编排、混合渲染合成、看图验收与留档。
 
@@ -48,7 +48,7 @@ metadata:
 
 ## 留档目录与脚本速查
 
-默认留档根：`./runs/<任务>/run-YYYYMMDD-HHmmss/`（可通过环境变量 `REFERENCE_REMAKE_OUT_ROOT` 或 `--out-root` 覆盖），内含 `run.json`、`summary.md`、`gen/`、`local/`、`outputs/`。
+默认留档根：`./runs/<任务>/run-YYYYMMDD-HHmmss/`（可通过环境变量 `XHS_IMAGE_REMAKE_OUT_ROOT` 或 `--out-root` 覆盖），内含 `run.json`、`summary.md`、`gen/`、`local/`、`outputs/`。
 
 ```text
 python scripts/run_store.py init --task <任务名> [--out-root <目录>] [--mode A|B]
